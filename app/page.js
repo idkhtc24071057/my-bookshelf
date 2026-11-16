@@ -1,69 +1,54 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import books from "@/data/books";
+import GenreSection from "@/components/GenreSection";
 
 export default function Home() {
+  const genres = [
+    { key: "novel", label: "📖 소설" },
+    { key: "essay", label: "☕ 에세이" },
+    { key: "it", label: "💻 IT" },
+    { key: "poem", label: "✒️ 시" },
+  ];
+
+  const totalCount = books.length;
+  const readCount = books.filter((b) => b.isRead).length;
+  const progress =
+    totalCount === 0 ? 0 : Math.round((readCount / totalCount) * 100);
+
+  const fiveStarBooks = books.filter((b) => b.rating === 5);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="container">
+      <h1>📚 나의 책장</h1>
+
+      <div className="stats">
+        <div className="stat-card">
+          전체 <strong>{totalCount}</strong>권
+        </div>
+        <div className="stat-card">
+          다 읽은 책 <strong>{readCount}</strong>권
+        </div>
+        <div className="stat-card">
+          독서 진행률 <strong>{progress}</strong>%
+        </div>
+      </div>
+
+      <div className="progress-bar">
+        <div className="progress-fill" style={{ width: `${progress}%` }} />
+      </div>
+
+      {fiveStarBooks.length > 0 && (
+        <p className="recommend">
+          ⭐ 별점 5점 추천: {fiveStarBooks.map((b) => b.title).join(", ")}
+        </p>
+      )}
+
+      {genres.map((genre) => (
+        <GenreSection
+          key={genre.key}
+          label={genre.label}
+          books={books.filter((b) => b.genre === genre.key)}
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      ))}
+    </main>
   );
 }
