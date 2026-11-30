@@ -1,4 +1,8 @@
+import ReadButton from "@/components/ReadButton";
+import StarRating from "@/components/StarRating";
+
 export default function BookCard({
+  id,
   emoji = "📘",
   title,
   author,
@@ -7,9 +11,10 @@ export default function BookCard({
   rating = 0,
   isRead = false,
   isBest = false,
+  onToggleRead,
+  onChangeRating,
+  onDeleteBook,
 }) {
-  const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
-
   const titleStyle = {fontWeight: "bold",};
 
   return (
@@ -20,11 +25,19 @@ export default function BookCard({
         {isBest && <span className="best-badge">BEST</span>}
       </h3>
       <p className="book-author">
-        {author} · {pages}쪽
+        {author}
+        {pages > 0 && ` · ${pages}쪽`}
       </p>
-      <p className="book-rating">{stars}</p>
-      <p className="book-status">{isRead ? "✅ 다 읽음" : "📖 읽는 중"}</p>
+      <StarRating id={id} rating={rating} onChangeRating={onChangeRating} />
+      <ReadButton id={id} isRead={isRead} onToggleRead={onToggleRead} />
       <p className="book-desc">{desc}</p>
+      <button
+        type="button"
+        className="delete-button"
+        onClick={() => onDeleteBook(id)}
+      >
+        삭제
+      </button>
     </div>
   );
 }

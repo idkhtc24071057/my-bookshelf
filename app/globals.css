@@ -125,3 +125,142 @@ body {
   font-size: 14px;
   color: #6b7280;
 }
+
+.search-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 24px;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #171717;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #2d3a5c;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tab {
+  padding: 8px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #374151;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  border-color: #2d3a5c;
+}
+
+.tab.active {
+  border-color: #2d3a5c;
+  background-color: #2d3a5c;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.read-button {
+  margin: 8px 0;
+  padding: 4px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background-color: #f4f5f9;
+  color: #374151;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.read-button:hover {
+  border-color: #2d3a5c;
+}
+
+.book-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.form-input,
+.form-select {
+  flex: 1 1 160px;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #171717;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #2d3a5c;
+}
+
+.form-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2d3a5c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.star-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.delete-button {
+  display: block;
+  margin: 12px 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #9ca3af;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
