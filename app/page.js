@@ -4,7 +4,7 @@ import BookShelfNoSSR from "@/components/BookShelfNoSSR";
 export default function Home() {
   return (
     <main className="container">
-      <h1>📚 나의 책장</h1>
+      <h1>📖 내 책 목록</h1>
 
       <BookShelfNoSSR initialBooks={books} />
     </main>

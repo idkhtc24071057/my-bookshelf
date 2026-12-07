@@ -4,18 +4,11 @@ import { useEffect, useState } from "react";
 import Shelf from "@/components/Shelf";
 import BookCard from "@/components/BookCard";
 import BookForm from "@/components/BookForm";
+import genres from "@/data/genres";
 
 const STORAGE_KEY = "my-bookshelf-books";
 
-const GENRES = [
-  { key: "all", label: "전체" },
-  { key: "novel", label: "📖 소설" },
-  { key: "essay", label: "☕ 에세이" },
-  { key: "it", label: "💻 IT" },
-  { key: "poem", label: "✒️ 시" },
-];
-
-const BOOK_GENRES = GENRES.filter((g) => g.key !== "all");
+const GENRES = [{ key: "all", label: "전체" }, ...genres];
 
 export default function BookShelf({ initialBooks }) {
   const [books, setBooks] = useState(() => {
@@ -66,6 +59,8 @@ export default function BookShelf({ initialBooks }) {
 
   const currentLabel = GENRES.find((g) => g.key === genre).label;
 
+  const originalIds = initialBooks.map((book) => book.id);
+
   return (
     <>
       <div className="stats">
@@ -90,7 +85,7 @@ export default function BookShelf({ initialBooks }) {
         </p>
       )}
 
-      <BookForm genres={BOOK_GENRES} onAddBook={addBook} />
+      <BookForm genres={genres} onAddBook={addBook} />
 
       <input
         type="text"
@@ -134,6 +129,7 @@ export default function BookShelf({ initialBooks }) {
               rating={book.rating}
               isRead={book.isRead}
               isBest={book.isBest}
+              isMine={!originalIds.includes(book.id)}
               onToggleRead={toggleRead}
               onChangeRating={changeRating}
               onDeleteBook={deleteBook}
