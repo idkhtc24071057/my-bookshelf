@@ -38,13 +38,15 @@ async function BookDetail({ params }) {
 
   if (!book) notFound();
 
-  const genre = genres.find((g) => g.key === book.genre);
+  const genreInfo = genres.find((genre) => genre.key === book.genre);
   const stars = "★".repeat(book.rating) + "☆".repeat(5 - book.rating);
 
   return (
     <article className="detail">
       <div className="detail-emoji">{book.emoji || "📘"}</div>
-      <p className="detail-genre">{genre ? genre.label : book.genre}</p>
+      <p className="detail-genre">
+        {genreInfo ? genreInfo.label : book.genre}
+      </p>
       <h1 className="detail-title">
         {book.title}
         {book.isBest && <span className="best-badge">BEST</span>}

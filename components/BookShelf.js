@@ -8,7 +8,7 @@ import genres from "@/data/genres";
 
 const STORAGE_KEY = "my-bookshelf-books";
 
-const GENRES = [{ key: "all", label: "전체" }, ...genres];
+const genreTabs = [{ key: "all", label: "전체" }, ...genres];
 
 export default function BookShelf({ initialBooks }) {
   const [books, setBooks] = useState(() => {
@@ -45,11 +45,11 @@ export default function BookShelf({ initialBooks }) {
   }
 
   const totalCount = books.length;
-  const readCount = books.filter((b) => b.isRead).length;
+  const readCount = books.filter((book) => book.isRead).length;
   const progress =
     totalCount === 0 ? 0 : Math.round((readCount / totalCount) * 100);
 
-  const fiveStarBooks = books.filter((b) => b.rating === 5);
+  const fiveStarBooks = books.filter((book) => book.rating === 5);
 
   const trimmedKeyword = keyword.trim();
   const filtered = books
@@ -57,7 +57,7 @@ export default function BookShelf({ initialBooks }) {
     .filter((book) => book.title.includes(trimmedKeyword));
   const resultCount = filtered.length;
 
-  const currentLabel = GENRES.find((g) => g.key === genre).label;
+  const currentLabel = genreTabs.find((tab) => tab.key === genre).label;
 
   const originalIds = initialBooks.map((book) => book.id);
 
@@ -81,7 +81,7 @@ export default function BookShelf({ initialBooks }) {
 
       {fiveStarBooks.length > 0 && (
         <p className="recommend">
-          ⭐ 별점 5점 추천: {fiveStarBooks.map((b) => b.title).join(", ")}
+          ⭐ 별점 5점 추천: {fiveStarBooks.map((book) => book.title).join(", ")}
         </p>
       )}
 
@@ -97,14 +97,14 @@ export default function BookShelf({ initialBooks }) {
       />
 
       <div className="tabs">
-        {GENRES.map((g) => (
+        {genreTabs.map((tab) => (
           <button
-            key={g.key}
+            key={tab.key}
             type="button"
-            className={genre === g.key ? "tab active" : "tab"}
-            onClick={() => setGenre(g.key)}
+            className={genre === tab.key ? "tab active" : "tab"}
+            onClick={() => setGenre(tab.key)}
           >
-            {g.label}
+            {tab.label}
           </button>
         ))}
       </div>

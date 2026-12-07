@@ -51,9 +51,9 @@ export default function BookForm({ genres, onAddBook }) {
         value={genre}
         onChange={(e) => setGenre(e.target.value)}
       >
-        {genres.map((g) => (
-          <option key={g.key} value={g.key}>
-            {g.label}
+        {genres.map((option) => (
+          <option key={option.key} value={option.key}>
+            {option.label}
           </option>
         ))}
       </select>

@@ -17,7 +17,7 @@ export default function BookCard({
   onChangeRating,
   onDeleteBook,
 }) {
-  const titleStyle = {fontWeight: "bold",};
+  const titleStyle = { fontWeight: "bold" };
 
   return (
     <div className="book-card" title={desc}>
